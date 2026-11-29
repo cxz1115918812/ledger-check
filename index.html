@@ -1,30 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ledger Check - find spreadsheet errors offline</title>
-<meta name="description" content="Checks an Excel or CSV file for row math errors, duplicates, blanks and odd prices. Runs in your browser. Nothing is uploaded.">
+<title>Ledger Check - find spreadsheet errors before your client does</title>
+<meta name="description" content="Checks an Excel or CSV file for row math errors, duplicate document numbers, blanks and odd prices. Runs in your browser. Nothing is uploaded.">
 <style>
 body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial;color:#111;background:#fafafa}
-.wrap{max-width:760px;margin:0 auto;padding:56px 24px}
-h1{font-size:34px;line-height:1.25;margin:0 0 12px}
-p.lead{color:#555;font-size:18px;margin:0 0 28px}
+.wrap{max-width:780px;margin:0 auto;padding:56px 24px}
+h1{font-size:34px;line-height:1.2;margin:0 0 14px;letter-spacing:-.5px}
+h2{font-size:20px;margin:44px 0 12px}
+p.lead{color:#555;font-size:18px;margin:0 0 26px}
 a.btn{display:inline-block;background:#111;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
-a.alt{background:#fff;color:#111;border:1px solid #d8d8d8}
-ul{color:#444;padding-left:20px} li{margin:6px 0}
-.foot{margin-top:44px;color:#888;font-size:13px;border-top:1px solid #e6e6e6;padding-top:18px}
-</style></head><body><div class="wrap">
-<h1>Your spreadsheet is finished. Is the math right?</h1>
-<p class="lead">Drop an .xlsx or .csv file. It checks row math, duplicate rows, blanks, odd unit prices and negative amounts, then lists the rows where the numbers disagree - with the amount at stake. Everything runs in your browser; nothing is uploaded.</p>
-<p><a class="btn" href="./try.html">Try it right here</a>
-<a class="btn alt" href="https://xiaocheng-1537369455.cos.ap-shanghai.myqcloud.com/recon/en/checker.html">Open the full checker</a>
-<a class="btn alt" href="https://xiaocheng-1537369455.cos.ap-shanghai.myqcloud.com/recon/en/checker.html?lite=1">Free Lite (first 50 rows)</a>
-<a class="btn alt" href="./merge.html">Merge &amp; clean files</a></p>
-<ul>
-<li>Row math: quantity x price versus the amount written</li>
-<li>Duplicate rows and repeated document numbers</li>
-<li>Blank dates, zero quantity with an amount, odd unit prices</li>
-<li>Export the same file back with problem rows highlighted, plus a one-page report</li>
-<li>Two files: what is only in theirs, only in yours, and where the prices differ</li>
-</ul>
-<div class="foot">Arithmetic checking only - not an audit opinion. Files stay on your machine.
-Contact: chengxiangze on Fiverr.</div>
-</div></body></html>
+a.alt{background:#fff;color:#111;border:1px solid #ddd}
+.muted{color:#777;font-size:14px}
+ul{color:#333;padding-left:20px}li{margin:6px 0}
+.box{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:20px 22px;margin:16px 0}
+.price{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.card{flex:1 1 220px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:18px}
+.card b{display:block;font-size:15px;color:#666;font-weight:600}
+.card .amt{font-size:26px;font-weight:700;margin:6px 0}
+.card .amt span{font-size:14px;font-weight:400;color:#777}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid #e8e8e8;color:#888;font-size:13px}
+.tag{display:inline-block;background:#eef6ee;color:#2e7d32;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">Runs offline. Nothing is uploaded.</span>
+  <h1>Your spreadsheet is finished.<br>Is the math right?</h1>
+  <p class="lead">Drop an .xlsx or .csv file. It checks row math, duplicate document numbers, blank dates, zero quantity with an amount, odd unit prices — then gives your own file back with the problem rows marked.</p>
+
+  <a class="btn" href="./try.html">Try it with a sample file</a>
+  <a class="btn alt" href="https://xiaocheng-1537369455.cos.ap-shanghai.myqcloud.com/recon/en/checker.html?lite=1">Download the free build</a>
+  <p class="muted">Free build checks the first 50 rows, same engine as the paid version. Download it, open it in a browser, drop your file in.</p>
+
+  <h2>What it finds</h2>
+  <ul>
+    <li><b>Row math</b> - quantity x price does not equal the amount written</li>
+    <li><b>Duplicate rows and document numbers</b> - even when they are 30 rows apart</li>
+    <li><b>Blank dates, zero quantity carrying an amount, negative amounts</b></li>
+    <li><b>Two files</b> - rows only in A, only in B, same document with a different price or quantity</li>
+    <li><b>Running balance</b> that does not continue from opening to closing</li>
+  </ul>
+
+  <h2>What you get</h2>
+  <div class="box">
+    <ul>
+      <li>Every problem listed: row number, document, what is wrong, how far off, amount</li>
+      <li>Your original file back, problem rows highlighted, plus an <i>Issues</i> sheet</li>
+      <li>A one-page summary you can forward to a client</li>
+      <li>If a column is missing, that check says "not run" - it never reports a pass for something it did not look at</li>
+    </ul>
+  </div>
+
+  <h2>Price</h2>
+  <div class="price">
+    <div class="card"><b>Personal</b><div class="amt">$19 <span>one-time</span></div><div class="muted">Single HTML file, one person, 30 days of bug fixes.</div></div>
+    <div class="card"><b>Team</b><div class="amt">$40 <span>one-time</span></div><div class="muted">Same file for up to 5 people in one company, plus 1 custom check.</div></div>
+    <div class="card"><b>White-label</b><div class="amt">$90 <span>one-time</span></div><div class="muted">Editable source, your logo and domain, unlimited users, 3 custom checks.</div></div>
+  </div>
+  <p class="muted">Prefer to buy through a marketplace? <a href="#">CodeCanyon listing</a> - coming this week.</p>
+
+  <h2>Merge and clean</h2>
+  <p>A second tool, same idea: combines several messy files into one, removes duplicates, strips invisible characters and currency symbols, and turns <code>(750.00)</code> into <code>-750</code>. Then it hands the result straight to the checker.</p>
+  <p><a class="btn alt" href="./merge.html">Open the merge tool</a></p>
+
+  <h2>What it is not</h2>
+  <p class="muted">Arithmetic checking only. Not an audit, not a tax or legal opinion. It does not judge whether a transaction is legitimate; it points at rows and leaves the decision to you.</p>
+
+  <h2>Doing this by hand instead?</h2>
+  <p>Read the method: <a href="https://dev.to/memberrcxz/three-spreadsheet-errors-you-cant-see-by-looking-at-the-row-5agp">three errors you cannot see by looking at the row</a> and <a href="https://dev.to/memberrcxz/a-client-sent-me-a-statement-that-was-1220-higher-than-my-ledger">the statement that was $1,220 too high</a>.</p>
+
+  <div class="foot">
+    Arithmetic checking only - not an audit opinion. Files stay on your machine; nothing is uploaded.
+    <br>Contact: chengxiangze on Fiverr.
+  </div>
+
+</div>
+</body>
+</html>
