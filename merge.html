@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merge and clean spreadsheets - Ledger Check</title>
+<style>
+body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;background:#fafafa}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+ul{color:#444;padding-left:20px}li{margin:6px 0}
+p.lead{color:#555}
+.frame{position:relative;width:100%;height:78vh;min-height:620px;border:1px solid #e3e3e3;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+iframe{width:100%;height:100%;border:0;display:block}
+.note{font-size:14px;color:#666;margin:14px 0 0}
+a{color:#0b6}
+@media(max-width:640px){.frame{height:70vh;min-height:520px}h1{font-size:21px}}
+</style>
+<div class="wrap">
+<h1>Merge several sheets into one, drop duplicates, clean the cells</h1>
+<p class="lead">Point it at two or more files: it stacks them, removes repeated rows, and fixes the values that break imports - full-width spaces, hidden characters, currency symbols, (750.00) turned into -750.</p>
+<ul>
+<li>Same columns get lined up by header name, not by position</li>
+<li>Repeated rows are reported before they are removed</li>
+<li>Output: one clean .xlsx, plus a count of what was changed</li>
+</ul>
+<div class="frame"><iframe src="https://xiaocheng-1537369455.cos.ap-shanghai.myqcloud.com/recon/en/merge.html" title="Merge and clean"></iframe></div>
+<p class="note">Frame not loading? <a href="https://xiaocheng-1537369455.cos.ap-shanghai.myqcloud.com/recon/en/merge.html" target="_blank" rel="noopener">Open the merge tool in a new tab</a>. Then run the result through the <a href="./try.html">error checker</a>.</p>
+</div></html>
